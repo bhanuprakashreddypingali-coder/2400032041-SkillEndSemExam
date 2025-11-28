@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Student Marks Table</title>
+
+<style>
+  body { font-family: Arial, sans-serif; padding: 20px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+  th, td { padding: 10px; border-bottom: 1px solid #ccc; }
+  th { cursor: pointer; background: #f2f2f2; }
+  .controls { display: flex; gap: 10px; margin-bottom: 20px; }
+  select, input { padding: 8px; }
+  button { padding: 8px 12px; background: blue; color: white; border: none; }
+</style>
+
+</head>
+<body>
+
+<h2>Student Marks Table (HTML)</h2>
+
+<div class="controls">
+  <select id="subjectFilter">
+    <option value="none">Filter by Subject</option>
+    <option value="math">Math</option>
+    <option value="science">Science</option>
+    <option value="english">English</option>
+  </select>
+
+  <input type="number" id="minScore" placeholder="Minimum Score">
+
+  <button onclick="applyFilter()">Apply Filter</button>
+</div>
+
+<table id="marksTable">
+  <thead>
+    <tr>
+      <th onclick="sortTable('name')">Name</th>
+      <th onclick="sortTable('math')">Math</th>
+      <th onclick="sortTable('science')">Science</th>
+      <th onclick="sortTable('english')">English</th>
+    </tr>
+  </thead>
+  <tbody></tbody>
+</table>
+
+<script>
+  let data = [
+    { name: "Ravi", math: 85, science: 78, english: 92 },
+    { name: "Sneha", math: 72, science: 88, english: 80 },
+    { name: "Kiran", math: 90, science: 95, english: 89 },
+    { name: "Anita", math: 60, science: 70, english: 75 },
+    { name: "Rahul", math: 55, science: 65, english: 58 }
+  ];
+
+  let sortDirection = "asc";
+
+  function renderTable(rows) {
+    const tbody = document.querySelector("#marksTable tbody");
+    tbody.innerHTML = "";
+    rows.forEach(r => {
+      tbody.innerHTML += `
+        <tr>
+          <td>${r.name}</td>
+          <td>${r.math}</td>
+          <td>${r.science}</td>
+          <td>${r.english}</td>
+        </tr>
+      `;
+    });
+  }
+
+  function sortTable(column) {
+    sortDirection = sortDirection === "asc" ? "desc" : "asc";
+
+    data.sort((a, b) => {
+      if (typeof a[column] === "string") {
+        return sortDirection === "asc"
+          ? a[column].localeCompare(b[column])
+          : b[column].localeCompare(a[column]);
+      }
+      return sortDirection === "asc" ? a[column] - b[column] : b[column] - a[column];
+    });
+
+    renderTable(data);
+  }
+
+  function applyFilter() {
+    const subject = document.getElementById("subjectFilter").value;
+    const min = Number(document.getElementById("minScore").value);
+
+    let filtered = [...data];
+
+    if (subject !== "none") {
+      filtered = filtered.filter(r => r[subject] >= min);
+    }
+
+    renderTable(filtered);
+  }
+
+  // Initial Display
+  renderTable(data);
+</script>
+
+</body>
+</html>
